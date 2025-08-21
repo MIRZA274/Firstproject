@@ -1,0 +1,459 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EduManage - School Management System</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Sidebar -->
+    <div class="sidebar" id="sidebar">
+        <div class="sidebar-header">
+            <div class="logo">
+                <i class="fas fa-graduation-cap"></i>
+                <span>EduManage</span>
+            </div>
+            <button class="sidebar-toggle" id="sidebarToggle">
+                <i class="fas fa-bars"></i>
+            </button>
+        </div>
+        
+        <nav class="sidebar-nav">
+            <ul>
+                <li class="nav-item active">
+                    <a href="#dashboard" class="nav-link" data-section="dashboard">
+                        <i class="fas fa-chart-pie"></i>
+                        <span>Dashboard</span>
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a href="#students" class="nav-link" data-section="students">
+                        <i class="fas fa-user-graduate"></i>
+                        <span>Students</span>
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a href="#teachers" class="nav-link" data-section="teachers">
+                        <i class="fas fa-chalkboard-teacher"></i>
+                        <span>Teachers</span>
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a href="#classes" class="nav-link" data-section="classes">
+                        <i class="fas fa-school"></i>
+                        <span>Classes</span>
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a href="#subjects" class="nav-link" data-section="subjects">
+                        <i class="fas fa-book"></i>
+                        <span>Subjects</span>
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a href="#attendance" class="nav-link" data-section="attendance">
+                        <i class="fas fa-calendar-check"></i>
+                        <span>Attendance</span>
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a href="#grades" class="nav-link" data-section="grades">
+                        <i class="fas fa-medal"></i>
+                        <span>Grades</span>
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a href="#reports" class="nav-link" data-section="reports">
+                        <i class="fas fa-chart-bar"></i>
+                        <span>Reports</span>
+                    </a>
+                </li>
+            </ul>
+        </nav>
+    </div>
+
+    <!-- Main Content -->
+    <div class="main-content">
+        <!-- Header -->
+        <header class="header">
+            <div class="header-left">
+                <button class="mobile-menu-btn" id="mobileMenuBtn">
+                    <i class="fas fa-bars"></i>
+                </button>
+                <h1 class="page-title">Dashboard</h1>
+            </div>
+            <div class="header-right">
+                <div class="search-box">
+                    <i class="fas fa-search"></i>
+                    <input type="text" placeholder="Search...">
+                </div>
+                <div class="notifications">
+                    <button class="notification-btn">
+                        <i class="fas fa-bell"></i>
+                        <span class="notification-badge">3</span>
+                    </button>
+                </div>
+                <div class="user-profile">
+                    <img src="https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?w=40&h=40&fit=crop&crop=face" alt="Profile">
+                    <span>John Admin</span>
+                    <i class="fas fa-chevron-down"></i>
+                </div>
+            </div>
+        </header>
+
+        <!-- Content Area -->
+        <main class="content">
+            <!-- Dashboard Section -->
+            <section id="dashboard" class="section active">
+                <div class="stats-grid">
+                    <div class="stat-card students-card">
+                        <div class="stat-icon">
+                            <i class="fas fa-user-graduate"></i>
+                        </div>
+                        <div class="stat-content">
+                            <h3>1,234</h3>
+                            <p>Total Students</p>
+                            <span class="stat-change positive">+12% from last month</span>
+                        </div>
+                    </div>
+                    
+                    <div class="stat-card teachers-card">
+                        <div class="stat-icon">
+                            <i class="fas fa-chalkboard-teacher"></i>
+                        </div>
+                        <div class="stat-content">
+                            <h3>87</h3>
+                            <p>Total Teachers</p>
+                            <span class="stat-change positive">+5% from last month</span>
+                        </div>
+                    </div>
+                    
+                    <div class="stat-card classes-card">
+                        <div class="stat-icon">
+                            <i class="fas fa-school"></i>
+                        </div>
+                        <div class="stat-content">
+                            <h3>42</h3>
+                            <p>Total Classes</p>
+                            <span class="stat-change neutral">No change</span>
+                        </div>
+                    </div>
+                    
+                    <div class="stat-card attendance-card">
+                        <div class="stat-icon">
+                            <i class="fas fa-calendar-check"></i>
+                        </div>
+                        <div class="stat-content">
+                            <h3>94.5%</h3>
+                            <p>Attendance Rate</p>
+                            <span class="stat-change positive">+2.1% from last week</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="dashboard-grid">
+                    <div class="chart-container">
+                        <div class="chart-header">
+                            <h3>Student Enrollment Trends</h3>
+                            <div class="chart-controls">
+                                <button class="chart-btn active">Monthly</button>
+                                <button class="chart-btn">Weekly</button>
+                                <button class="chart-btn">Daily</button>
+                            </div>
+                        </div>
+                        <div class="chart-placeholder">
+                            <canvas id="enrollmentChart"></canvas>
+                        </div>
+                    </div>
+
+                    <div class="recent-activities">
+                        <h3>Recent Activities</h3>
+                        <div class="activity-list">
+                            <div class="activity-item">
+                                <div class="activity-icon student">
+                                    <i class="fas fa-user-plus"></i>
+                                </div>
+                                <div class="activity-content">
+                                    <p><strong>New student enrolled</strong></p>
+                                    <span>Sarah Johnson joined Grade 10-A</span>
+                                    <time>2 hours ago</time>
+                                </div>
+                            </div>
+                            
+                            <div class="activity-item">
+                                <div class="activity-icon teacher">
+                                    <i class="fas fa-chalkboard-teacher"></i>
+                                </div>
+                                <div class="activity-content">
+                                    <p><strong>Teacher assignment updated</strong></p>
+                                    <span>Mr. Smith assigned to Mathematics</span>
+                                    <time>4 hours ago</time>
+                                </div>
+                            </div>
+                            
+                            <div class="activity-item">
+                                <div class="activity-icon grade">
+                                    <i class="fas fa-medal"></i>
+                                </div>
+                                <div class="activity-content">
+                                    <p><strong>Grades published</strong></p>
+                                    <span>Physics exam results for Grade 11</span>
+                                    <time>1 day ago</time>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="quick-actions">
+                    <h3>Quick Actions</h3>
+                    <div class="action-buttons">
+                        <button class="action-btn primary">
+                            <i class="fas fa-user-plus"></i>
+                            Add Student
+                        </button>
+                        <button class="action-btn secondary">
+                            <i class="fas fa-chalkboard-teacher"></i>
+                            Add Teacher
+                        </button>
+                        <button class="action-btn tertiary">
+                            <i class="fas fa-calendar-plus"></i>
+                            Schedule Class
+                        </button>
+                        <button class="action-btn quaternary">
+                            <i class="fas fa-file-alt"></i>
+                            Generate Report
+                        </button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Students Section -->
+            <section id="students" class="section">
+                <div class="section-header">
+                    <h2>Student Management</h2>
+                    <button class="btn-primary">
+                        <i class="fas fa-plus"></i>
+                        Add New Student
+                    </button>
+                </div>
+                
+                <div class="filters">
+                    <div class="filter-group">
+                        <select class="filter-select">
+                            <option>All Classes</option>
+                            <option>Grade 9</option>
+                            <option>Grade 10</option>
+                            <option>Grade 11</option>
+                            <option>Grade 12</option>
+                        </select>
+                        <select class="filter-select">
+                            <option>All Sections</option>
+                            <option>Section A</option>
+                            <option>Section B</option>
+                            <option>Section C</option>
+                        </select>
+                        <input type="text" class="search-input" placeholder="Search students...">
+                    </div>
+                </div>
+
+                <div class="table-container">
+                    <table class="data-table">
+                        <thead>
+                            <tr>
+                                <th>Student ID</th>
+                                <th>Name</th>
+                                <th>Class</th>
+                                <th>Section</th>
+                                <th>Contact</th>
+                                <th>Status</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>#STU001</td>
+                                <td>
+                                    <div class="student-info">
+                                        <img src="https://images.unsplash.com/photo-1494790108755-2616b612b786?w=40&h=40&fit=crop&crop=face" alt="Student">
+                                        <span>Emma Watson</span>
+                                    </div>
+                                </td>
+                                <td>Grade 10</td>
+                                <td>A</td>
+                                <td>emma@email.com</td>
+                                <td><span class="status active">Active</span></td>
+                                <td>
+                                    <div class="action-buttons">
+                                        <button class="btn-icon"><i class="fas fa-eye"></i></button>
+                                        <button class="btn-icon"><i class="fas fa-edit"></i></button>
+                                        <button class="btn-icon danger"><i class="fas fa-trash"></i></button>
+                                    </div>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td>#STU002</td>
+                                <td>
+                                    <div class="student-info">
+                                        <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=40&h=40&fit=crop&crop=face" alt="Student">
+                                        <span>James Wilson</span>
+                                    </div>
+                                </td>
+                                <td>Grade 11</td>
+                                <td>B</td>
+                                <td>james@email.com</td>
+                                <td><span class="status active">Active</span></td>
+                                <td>
+                                    <div class="action-buttons">
+                                        <button class="btn-icon"><i class="fas fa-eye"></i></button>
+                                        <button class="btn-icon"><i class="fas fa-edit"></i></button>
+                                        <button class="btn-icon danger"><i class="fas fa-trash"></i></button>
+                                    </div>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+
+            <!-- Teachers Section -->
+            <section id="teachers" class="section">
+                <div class="section-header">
+                    <h2>Teacher Management</h2>
+                    <button class="btn-primary">
+                        <i class="fas fa-plus"></i>
+                        Add New Teacher
+                    </button>
+                </div>
+                
+                <div class="teacher-grid">
+                    <div class="teacher-card">
+                        <div class="teacher-avatar">
+                            <img src="https://images.unsplash.com/photo-1560250097-0b93528c311a?w=80&h=80&fit=crop&crop=face" alt="Teacher">
+                        </div>
+                        <div class="teacher-info">
+                            <h4>Dr. Michael Smith</h4>
+                            <p>Mathematics Teacher</p>
+                            <div class="teacher-stats">
+                                <span><i class="fas fa-users"></i> 120 Students</span>
+                                <span><i class="fas fa-book"></i> 5 Subjects</span>
+                            </div>
+                            <div class="teacher-actions">
+                                <button class="btn-secondary">View Profile</button>
+                                <button class="btn-outline">Contact</button>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="teacher-card">
+                        <div class="teacher-avatar">
+                            <img src="https://images.unsplash.com/photo-1494790108755-2616b612b786?w=80&h=80&fit=crop&crop=face" alt="Teacher">
+                        </div>
+                        <div class="teacher-info">
+                            <h4>Ms. Sarah Johnson</h4>
+                            <p>English Teacher</p>
+                            <div class="teacher-stats">
+                                <span><i class="fas fa-users"></i> 95 Students</span>
+                                <span><i class="fas fa-book"></i> 3 Subjects</span>
+                            </div>
+                            <div class="teacher-actions">
+                                <button class="btn-secondary">View Profile</button>
+                                <button class="btn-outline">Contact</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Other sections would be similar... -->
+            <section id="classes" class="section">
+                <div class="section-header">
+                    <h2>Class Management</h2>
+                    <button class="btn-primary">
+                        <i class="fas fa-plus"></i>
+                        Create New Class
+                    </button>
+                </div>
+                <div class="coming-soon">
+                    <i class="fas fa-school"></i>
+                    <h3>Class Management</h3>
+                    <p>Manage classes, schedules, and room assignments</p>
+                </div>
+            </section>
+
+            <section id="subjects" class="section">
+                <div class="section-header">
+                    <h2>Subject Management</h2>
+                    <button class="btn-primary">
+                        <i class="fas fa-plus"></i>
+                        Add New Subject
+                    </button>
+                </div>
+                <div class="coming-soon">
+                    <i class="fas fa-book"></i>
+                    <h3>Subject Management</h3>
+                    <p>Manage subjects, curriculum, and course materials</p>
+                </div>
+            </section>
+
+            <section id="attendance" class="section">
+                <div class="section-header">
+                    <h2>Attendance Management</h2>
+                    <button class="btn-primary">
+                        <i class="fas fa-plus"></i>
+                        Mark Attendance
+                    </button>
+                </div>
+                <div class="coming-soon">
+                    <i class="fas fa-calendar-check"></i>
+                    <h3>Attendance Management</h3>
+                    <p>Track and manage student attendance records</p>
+                </div>
+            </section>
+
+            <section id="grades" class="section">
+                <div class="section-header">
+                    <h2>Grade Management</h2>
+                    <button class="btn-primary">
+                        <i class="fas fa-plus"></i>
+                        Add Grades
+                    </button>
+                </div>
+                <div class="coming-soon">
+                    <i class="fas fa-medal"></i>
+                    <h3>Grade Management</h3>
+                    <p>Manage student grades and academic performance</p>
+                </div>
+            </section>
+
+            <section id="reports" class="section">
+                <div class="section-header">
+                    <h2>Reports & Analytics</h2>
+                    <button class="btn-primary">
+                        <i class="fas fa-plus"></i>
+                        Generate Report
+                    </button>
+                </div>
+                <div class="coming-soon">
+                    <i class="fas fa-chart-bar"></i>
+                    <h3>Reports & Analytics</h3>
+                    <p>Generate comprehensive reports and analytics</p>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <!-- Loading Overlay -->
+    <div class="loading-overlay" id="loadingOverlay">
+        <div class="loading-spinner">
+            <div class="spinner"></div>
+            <p>Loading...</p>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
